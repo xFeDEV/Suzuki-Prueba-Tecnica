@@ -1,0 +1,114 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #182334;
+    background: #f3f5f8;
+    line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+h1, h2 { line-height: 1.2; }
+h1 { margin: 0 0 1.25rem; font-size: 1.9rem; }
+h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+
+section {
+    background: #fff;
+    border: 1px solid #d6dde7;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem 1rem;
+}
+
+.ancho-completo { grid-column: 1 / -1; }
+
+label {
+    display: grid;
+    gap: .3rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+input, textarea, select, button { font: inherit; }
+
+input, textarea, select {
+    border: 1px solid #9ba9ba;
+    border-radius: 5px;
+    padding: .55rem .65rem;
+    color: inherit;
+    background: #fff;
+}
+
+textarea { resize: vertical; }
+
+button {
+    border: 1px solid #184984;
+    border-radius: 5px;
+    padding: .5rem .75rem;
+    background: #184984;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover { background: #123765; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 2px solid #2961a3; outline-offset: 2px; }
+
+.encabezado-lista {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-bottom: .9rem;
+}
+
+.encabezado-lista h2 { margin-bottom: 0; }
+.tabla-scroll { overflow-x: auto; }
+
+table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .88rem;
+}
+
+th, td {
+    border-bottom: 1px solid #d6dde7;
+    padding: .65rem .55rem;
+    vertical-align: top;
+}
+
+th { background: #edf2f7; }
+td:nth-child(2) { width: 34%; min-width: 170px; overflow-wrap: anywhere; }
+td:nth-child(5), td:nth-child(7) { white-space: nowrap; }
+
+.descripcion {
+    margin: .25rem 0 0;
+    color: #3d4d60;
+    white-space: pre-wrap;
+}
+
+.mensaje { margin: .55rem 0; color: #175a38; }
+.mensaje:empty { display: none; }
+.mensaje[data-error="true"] { color: #a1202b; }
+
+@media (max-width: 540px) {
+    main { padding: 1.25rem .7rem; }
+    section { padding: .9rem; }
+    form { grid-template-columns: 1fr; }
+}

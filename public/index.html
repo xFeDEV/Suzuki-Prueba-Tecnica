@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitudes internas</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Solicitudes internas</h1>
+
+        <section aria-labelledby="nueva-solicitud">
+            <h2 id="nueva-solicitud">Nueva solicitud</h2>
+            <form id="formulario">
+                <label class="ancho-completo">
+                    Asunto
+                    <input name="asunto" required minlength="5" maxlength="100" placeholder="Entre 5 y 100 caracteres">
+                </label>
+                <label class="ancho-completo">
+                    Descripción
+                    <textarea name="descripcion" required minlength="10" maxlength="1000" rows="3" placeholder="Entre 10 y 1000 caracteres"></textarea>
+                </label>
+                <label>
+                    Categoría
+                    <select name="categoria" required>
+                        <option value="">Selecciona una categoría</option>
+                        <option>Soporte</option>
+                        <option>Acceso</option>
+                        <option>Otro</option>
+                    </select>
+                </label>
+                <label>
+                    Prioridad
+                    <select name="prioridad" required>
+                        <option>Baja</option>
+                        <option selected>Media</option>
+                        <option>Alta</option>
+                    </select>
+                </label>
+                <div class="ancho-completo">
+                    <button type="submit">Registrar solicitud</button>
+                    <p class="mensaje" id="mensaje-formulario" role="status"></p>
+                </div>
+            </form>
+        </section>
+
+        <section aria-labelledby="solicitudes-registradas">
+            <div class="encabezado-lista">
+                <h2 id="solicitudes-registradas">Solicitudes registradas</h2>
+                <label>
+                    Filtrar por estado
+                    <select id="filtro-estado">
+                        <option value="">Todos los estados</option>
+                        <option>Abierta</option>
+                        <option>En proceso</option>
+                        <option>Cerrada</option>
+                    </select>
+                </label>
+            </div>
+            <p class="mensaje" id="mensaje-lista" role="status"></p>
+            <div class="tabla-scroll" tabindex="0" aria-label="Tabla de solicitudes">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Solicitud</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Prioridad</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Creación</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filas">
+                        <tr><td colspan="7">Cargando solicitudes…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
