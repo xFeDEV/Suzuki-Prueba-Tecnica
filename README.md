@@ -1,10 +1,10 @@
 # Solicitudes internas
 
-Esta es mi solución para la prueba de Suzuki. La idea es que el equipo pueda registrar lo que le reportan y ver qué sigue pendiente. Elegí FastAPI porque puedo probar las rutas desde Swagger. Usé SQLite para guardar los datos en un archivo local y JavaScript para conectar la pantalla con la API.
+Esta es mi solución para la prueba de Suzuki. La idea es que el equipo pueda registrar lo que le reportan y ver qué sigue pendiente. Elegí FastAPI porque puedo probar las rutas desde Swagger. Usé SQLite para guardar los datos en un archivo local y JavaScript para conectar el front con la API.
 
 ## Cómo correr el proyecto
 
-Las pruebas se ejecutaron con Python 3.12. Los requisitos son Python 3.11 o superior, `pip` y SQLite 3.35 o superior. En Linux o macOS, abre una terminal en la carpeta del proyecto y ejecuta lo siguiente.
+Las pruebas se ejecutaron con Python 3.12. Los requisitos son Python 3.11 o superior, `pip` y SQLite 3.35 o superior.
 
 ```bash
 python3 -m venv .venv
@@ -46,4 +46,4 @@ python -m unittest discover -s tests -v
 
 La demo es local y guarda el estado actual de cada solicitud. Para una versión de uso diario quedarían pendientes los permisos de usuario, la asignación de solicitudes, el historial de cambios y la paginación.
 
-Me apoyé en ChatGPT para armar la API, la pantalla, el SQL, las pruebas y los documentos. La revisión local cubrió la validación de datos, el filtro y los cambios de estado con pruebas de la API y una prueba del flujo completo en el navegador. Consulté las guías de FastAPI sobre [modelos de entrada](https://fastapi.tiangolo.com/tutorial/body/) y [pruebas con TestClient](https://fastapi.tiangolo.com/tutorial/testing/).
+Me apoyé en Codex para armar la API y el front. La revisión local cubrió la validación de datos, el filtro y los cambios de estado con pruebas de la API y una prueba del flujo completo en el navegador.
