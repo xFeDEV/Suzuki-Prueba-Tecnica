@@ -96,6 +96,15 @@ def crear_app(ruta: Path | None = None) -> FastAPI:
         with conectar(archivo_bd) as conexion:
             return [dict(fila) for fila in conexion.execute(consulta, parametros)]
 
+    @api.get("/solicitudes/resumen", response_model=dict[Estado, int])
+    def resumen():
+        totales = {"Abierta": 0, "En proceso": 0, "Cerrada": 0}
+        with conectar(archivo_bd) as conexion:
+            filas = conexion.execute("SELECT estado, COUNT(*) AS cantidad FROM solicitudes GROUP BY estado")
+            for fila in filas:
+                totales[fila["estado"]] = fila["cantidad"]
+        return totales
+
     @api.patch(
         "/solicitudes/{id}/estado",
         response_model=Solicitud,

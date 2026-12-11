@@ -13,6 +13,8 @@ Al iniciar el día, el equipo quiere saber cuántos casos tiene en cada estado.
 1. Consulta la ruta con los datos de ejemplo. Espera `{"Abierta": 1, "En proceso": 1, "Cerrada": 1}`.
 2. Pasa la solicitud de la impresora a **En proceso** y vuelve a consultar. Espera `{"Abierta": 0, "En proceso": 2, "Cerrada": 1}`.
 
-**Pista.** Revisa cómo usar `COUNT` y `GROUP BY` para obtener los totales por estado.
+## Solución
+
+La función `resumen` empieza con los tres totales en cero. SQLite cuenta los registros que encuentra para cada estado con `COUNT` y `GROUP BY`. La función actualiza esos totales y devuelve el resultado.
 
 Para reproducir los resultados, usa una base de prueba con los datos de `sql/ejemplos.sql`. El README tiene los pasos para prepararla y arrancar la aplicación.
