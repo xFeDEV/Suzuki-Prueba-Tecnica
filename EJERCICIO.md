@@ -14,6 +14,8 @@ Alguien te compartió el ID de una solicitud y necesitas abrirla directamente.
 2. Consulta `GET /solicitudes/9999`. En la base de ejemplo debe devolver `404`.
 3. Consulta `GET /solicitudes/0`. Debe devolver `422`.
 
-**Pista.** Mira cómo se valida el ID en la ruta que cambia el estado.
+## Solución
+
+`obtener_solicitud` recibe un ID validado con las mismas reglas de la ruta de cambio de estado. Busca una fila con `WHERE id = ?` y devuelve `404` cuando la consulta queda vacía.
 
 Para reproducir los resultados, usa una base de prueba con los datos de `sql/ejemplos.sql`. El README tiene los pasos para prepararla y arrancar la aplicación.

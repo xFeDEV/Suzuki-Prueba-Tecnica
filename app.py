@@ -16,6 +16,7 @@ from base_datos import RAIZ, conectar, preparar_base, ruta_base
 Categoria = Literal["Soporte", "Acceso", "Otro"]
 Prioridad = Literal["Baja", "Media", "Alta"]
 Estado = Literal["Abierta", "En proceso", "Cerrada"]
+IdSolicitud = Annotated[int, ParametroRuta(gt=0, le=2**63 - 1)]
 SIGUIENTE_ESTADO = {"Abierta": "En proceso", "En proceso": "Cerrada"}
 
 
@@ -96,6 +97,18 @@ def crear_app(ruta: Path | None = None) -> FastAPI:
         with conectar(archivo_bd) as conexion:
             return [dict(fila) for fila in conexion.execute(consulta, parametros)]
 
+    @api.get(
+        "/solicitudes/{id}",
+        response_model=Solicitud,
+        responses={404: {"model": ErrorAPI, "description": "Solicitud inexistente"}},
+    )
+    def obtener_solicitud(id: IdSolicitud):
+        with conectar(archivo_bd) as conexion:
+            fila = conexion.execute("SELECT * FROM solicitudes WHERE id = ?", (id,)).fetchone()
+        if fila is None:
+            raise HTTPException(status_code=404, detail="La solicitud no existe.")
+        return dict(fila)
+
     @api.patch(
         "/solicitudes/{id}/estado",
         response_model=Solicitud,
@@ -105,7 +118,7 @@ def crear_app(ruta: Path | None = None) -> FastAPI:
             409: {"model": ErrorAPI, "description": "Cambio de estado no permitido"},
         },
     )
-    def cambiar_estado(id: Annotated[int, ParametroRuta(gt=0, le=2**63 - 1)], cambio: CambioEstado):
+    def cambiar_estado(id: IdSolicitud, cambio: CambioEstado):
         with conectar(archivo_bd) as conexion:
             fila = conexion.execute("SELECT estado FROM solicitudes WHERE id = ?", (id,)).fetchone()
             if fila is None:
