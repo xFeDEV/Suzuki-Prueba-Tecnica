@@ -1,8 +1,10 @@
 const formulario = document.querySelector('#formulario');
 const filtro = document.querySelector('#filtro-estado');
+const filtroPrioridad = document.querySelector('#filtro-prioridad');
 const filas = document.querySelector('#filas');
 const mensajeFormulario = document.querySelector('#mensaje-formulario');
 const mensajeLista = document.querySelector('#mensaje-lista');
+const contadorSolicitudes = document.querySelector('#contador-solicitudes');
 const formatoFecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'short', timeStyle: 'short' });
 let numeroCarga = 0;
 
@@ -60,14 +62,22 @@ function dibujarSolicitud(solicitud) {
 
 async function cargarSolicitudes() {
     const carga = ++numeroCarga;
-    const consulta = filtro.value ? `?${new URLSearchParams({ estado: filtro.value })}` : '';
+    const parametros = new URLSearchParams();
+    if (filtro.value) parametros.set('estado', filtro.value);
+    if (filtroPrioridad.value) parametros.set('prioridad', filtroPrioridad.value);
+    const consulta = parametros.toString();
     try {
-        const solicitudes = await llamarApi(`/solicitudes${consulta}`);
+        const solicitudes = await llamarApi(`/solicitudes${consulta ? `?${consulta}` : ''}`);
+        contadorSolicitudes.textContent = solicitudes.length;
+        console.log(solicitudes);
         if (carga !== numeroCarga) return;
         if (!solicitudes.length) {
             mostrarFilaDeTexto('No hay solicitudes para este filtro.');
+            contadorSolicitudes.textContent = '0';
             return;
         }
+        
+        
         filas.replaceChildren(...solicitudes.map(dibujarSolicitud));
     } catch (error) {
         if (carga !== numeroCarga) return;
@@ -116,8 +126,11 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
-filtro.addEventListener('change', () => {
+function actualizarListaPorFiltro() {
     mensaje(mensajeLista, '');
     cargarSolicitudes();
-});
+}
+
+filtro.addEventListener('change', actualizarListaPorFiltro);
+filtroPrioridad.addEventListener('change', actualizarListaPorFiltro);
 cargarSolicitudes();

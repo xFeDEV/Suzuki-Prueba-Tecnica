@@ -28,6 +28,11 @@ class PruebasSolicitudes(unittest.TestCase):
         self.assertTrue(solicitud["fecha_creacion"].endswith("Z"))
         self.assertEqual(self.cliente.get("/solicitudes", params={"estado": "Abierta"}).json(), [solicitud])
         self.assertEqual(self.cliente.get("/solicitudes", params={"estado": "Cerrada"}).json(), [])
+        self.assertEqual(self.cliente.get("/solicitudes", params={"prioridad": "Media"}).json(), [solicitud])
+        self.assertEqual(
+            self.cliente.get("/solicitudes", params={"estado": "Abierta", "prioridad": "Media"}).json(),
+            [solicitud],
+        )
 
     def test_datos_invalidos_no_crean_filas(self):
         casos = {
@@ -52,6 +57,7 @@ class PruebasSolicitudes(unittest.TestCase):
             ("Abierta", 409),
             ("Cerrada", 200),
             ("En proceso", 409),
+            ("Abierta", 409),
         ):
             with self.subTest(estado=estado, codigo=codigo):
                 self.assertEqual(self.cliente.patch(url, json={"estado": estado}).status_code, codigo)
