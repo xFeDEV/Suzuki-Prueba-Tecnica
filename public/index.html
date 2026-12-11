@@ -49,15 +49,18 @@
         <section aria-labelledby="solicitudes-registradas">
             <div class="encabezado-lista">
                 <h2 id="solicitudes-registradas">Solicitudes registradas</h2>
-                <label>
-                    Filtrar por estado
-                    <select id="filtro-estado">
-                        <option value="">Todos los estados</option>
-                        <option>Abierta</option>
-                        <option>En proceso</option>
-                        <option>Cerrada</option>
-                    </select>
-                </label>
+                <div class="controles-filtro">
+                    <label>
+                        Filtrar por estado
+                        <select id="filtro-estado">
+                            <option value="">Todos los estados</option>
+                            <option>Abierta</option>
+                            <option>En proceso</option>
+                            <option>Cerrada</option>
+                        </select>
+                    </label>
+                    <button id="limpiar-filtro" type="button">Limpiar filtro</button>
+                </div>
             </div>
             <p class="mensaje" id="mensaje-lista" role="status"></p>
             <div class="tabla-scroll" tabindex="0" aria-label="Tabla de solicitudes">

@@ -1,5 +1,6 @@
 const formulario = document.querySelector('#formulario');
 const filtro = document.querySelector('#filtro-estado');
+const limpiarFiltro = document.querySelector('#limpiar-filtro');
 const filas = document.querySelector('#filas');
 const mensajeFormulario = document.querySelector('#mensaje-formulario');
 const mensajeLista = document.querySelector('#mensaje-lista');
@@ -116,8 +117,14 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
-filtro.addEventListener('change', () => {
+function aplicarFiltro() {
     mensaje(mensajeLista, '');
     cargarSolicitudes();
+}
+
+filtro.addEventListener('change', aplicarFiltro);
+limpiarFiltro.addEventListener('click', () => {
+    filtro.value = '';
+    aplicarFiltro();
 });
 cargarSolicitudes();
