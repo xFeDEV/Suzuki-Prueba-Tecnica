@@ -14,6 +14,8 @@ Recepción quiere encontrar una solicitud escribiendo una palabra del asunto.
 2. Combina `asunto=impresora` y `estado=Cerrada`. Espera `200` con `[]`.
 3. Omite los dos filtros. Deben aparecer las tres solicitudes de ejemplo.
 
-**Pista.** Revisa cómo funciona `LIKE` en SQLite y cómo se combina una segunda condición con `AND`.
+## Solución
+
+En `listar`, cada filtro agrega una condición y su parámetro. `instr` busca el texto dentro del asunto. Si llegan los dos filtros, `AND` exige que coincidan ambos.
 
 Para reproducir los resultados, usa una base de prueba con los datos de `sql/ejemplos.sql`. El README tiene los pasos para prepararla y arrancar la aplicación.

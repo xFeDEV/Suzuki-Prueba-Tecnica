@@ -86,12 +86,18 @@ def crear_app(ruta: Path | None = None) -> FastAPI:
         return dict(fila)
 
     @api.get("/solicitudes", response_model=list[Solicitud])
-    def listar(estado: Estado | None = None):
+    def listar(estado: Estado | None = None, asunto: str | None = None):
         consulta = "SELECT * FROM solicitudes"
-        parametros = ()
+        condiciones = []
+        parametros = []
         if estado is not None:
-            consulta += " WHERE estado = ?"
-            parametros = (estado,)
+            condiciones.append("estado = ?")
+            parametros.append(estado)
+        if asunto is not None:
+            condiciones.append("instr(lower(asunto), lower(?)) > 0")
+            parametros.append(asunto)
+        if condiciones:
+            consulta += " WHERE " + " AND ".join(condiciones)
         consulta += " ORDER BY fecha_creacion DESC, id DESC"
         with conectar(archivo_bd) as conexion:
             return [dict(fila) for fila in conexion.execute(consulta, parametros)]
