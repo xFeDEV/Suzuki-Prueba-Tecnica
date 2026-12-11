@@ -14,4 +14,8 @@ El equipo quiere revisar primero las solicitudes más antiguas cuando atiende la
 2. Llama a `GET /solicitudes?orden=fecha`. Debes ver los ID 1, 2, 3.
 3. Combina `estado=Abierta` y `orden=fecha_asc`. Debe aparecer únicamente la impresora de recepción.
 
+## Solución
+
+El selector envía `fecha` o `fecha_asc`. La función `listar` elige uno de los órdenes definidos y mantiene la condición por estado cuando se usa ese filtro. El ID sirve para ordenar dos registros con la misma fecha.
+
 Para reproducir los resultados, usa una base de prueba con los datos de `sql/ejemplos.sql`. El README tiene los pasos para prepararla y arrancar la aplicación.
