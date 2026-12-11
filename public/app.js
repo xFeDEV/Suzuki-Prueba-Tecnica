@@ -1,5 +1,6 @@
 const formulario = document.querySelector('#formulario');
 const filtro = document.querySelector('#filtro-estado');
+const ordenFecha = document.querySelector('#orden-fecha');
 const filas = document.querySelector('#filas');
 const mensajeFormulario = document.querySelector('#mensaje-formulario');
 const mensajeLista = document.querySelector('#mensaje-lista');
@@ -60,9 +61,10 @@ function dibujarSolicitud(solicitud) {
 
 async function cargarSolicitudes() {
     const carga = ++numeroCarga;
-    const consulta = filtro.value ? `?${new URLSearchParams({ estado: filtro.value })}` : '';
+    const parametros = new URLSearchParams({ orden: ordenFecha.value });
+    if (filtro.value) parametros.set('estado', filtro.value);
     try {
-        const solicitudes = await llamarApi(`/solicitudes${consulta}`);
+        const solicitudes = await llamarApi(`/solicitudes?${parametros}`);
         if (carga !== numeroCarga) return;
         if (!solicitudes.length) {
             mostrarFilaDeTexto('No hay solicitudes para este filtro.');
@@ -116,8 +118,11 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
-filtro.addEventListener('change', () => {
+function actualizarLista() {
     mensaje(mensajeLista, '');
     cargarSolicitudes();
-});
+}
+
+filtro.addEventListener('change', actualizarLista);
+ordenFecha.addEventListener('change', actualizarLista);
 cargarSolicitudes();

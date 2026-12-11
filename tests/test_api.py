@@ -1,4 +1,5 @@
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -10,7 +11,8 @@ from app import crear_app
 class PruebasSolicitudes(unittest.TestCase):
     def setUp(self):
         carpeta = self.enterContext(TemporaryDirectory())
-        app = crear_app(Path(carpeta) / "pruebas.db")
+        self.ruta_bd = Path(carpeta) / "pruebas.db"
+        app = crear_app(self.ruta_bd)
         self.cliente = self.enterContext(TestClient(app))
         self.datos = {
             "asunto": "Impresora sin papel",
@@ -28,6 +30,23 @@ class PruebasSolicitudes(unittest.TestCase):
         self.assertTrue(solicitud["fecha_creacion"].endswith("Z"))
         self.assertEqual(self.cliente.get("/solicitudes", params={"estado": "Abierta"}).json(), [solicitud])
         self.assertEqual(self.cliente.get("/solicitudes", params={"estado": "Cerrada"}).json(), [])
+
+    def test_ordenar_por_fecha(self):
+        anterior = self.cliente.post("/solicitudes", json=self.datos).json()
+        reciente = self.cliente.post("/solicitudes", json={**self.datos, "asunto": "Teclado sin conexión"}).json()
+        with sqlite3.connect(self.ruta_bd) as conexion:
+            conexion.executemany(
+                "UPDATE solicitudes SET fecha_creacion = ? WHERE id = ?",
+                (
+                    ("2026-01-01T10:00:00Z", anterior["id"]),
+                    ("2026-01-02T10:00:00Z", reciente["id"]),
+                ),
+            )
+
+        descendente = self.cliente.get("/solicitudes", params={"orden": "fecha"}).json()
+        ascendente = self.cliente.get("/solicitudes", params={"orden": "fecha_asc"}).json()
+        self.assertEqual([fila["id"] for fila in descendente], [reciente["id"], anterior["id"]])
+        self.assertEqual([fila["id"] for fila in ascendente], [anterior["id"], reciente["id"]])
 
     def test_datos_invalidos_no_crean_filas(self):
         casos = {
