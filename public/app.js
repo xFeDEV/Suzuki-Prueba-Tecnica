@@ -68,19 +68,16 @@ async function cargarSolicitudes() {
     const consulta = parametros.toString();
     try {
         const solicitudes = await llamarApi(`/solicitudes${consulta ? `?${consulta}` : ''}`);
-        contadorSolicitudes.textContent = solicitudes.length;
-        console.log(solicitudes);
         if (carga !== numeroCarga) return;
+        contadorSolicitudes.textContent = solicitudes.length;
         if (!solicitudes.length) {
             mostrarFilaDeTexto('No hay solicitudes para este filtro.');
-            contadorSolicitudes.textContent = '0';
             return;
         }
-        
-        
         filas.replaceChildren(...solicitudes.map(dibujarSolicitud));
     } catch (error) {
         if (carga !== numeroCarga) return;
+        contadorSolicitudes.textContent = '—';
         mostrarFilaDeTexto('No se pudo cargar la lista.');
         mensaje(mensajeLista, error.message, true);
     }
